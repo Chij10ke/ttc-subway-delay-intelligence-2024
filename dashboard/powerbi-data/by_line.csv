@@ -1,0 +1,5 @@
+line_code,line,events,delay_minutes,avg_minutes_per_event,share_of_minutes_pct
+YU,Line 1 (YU),14142,42360,3.0,57.0
+BD,Line 2 (BD),10990,29168,2.65,39.3
+SHP,Line 4 (SHP),890,2671,3.0,3.6
+OTHER,Other / unclassified,445,75,0.17,0.1

@@ -1,0 +1,34 @@
+# Source data and generated event-level outputs
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+*.xlsx
+*.xls
+*.xlsm
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+
+# macOS and local development settings
+.DS_Store
+.vscode/
+.idea/
+
+# Local Power BI projects and archives
+TTC_PowerBI_Project*/
+*.pbix
+*.pbip
+*.SemanticModel/
+*.Report/
+.pbi/
+*.zip

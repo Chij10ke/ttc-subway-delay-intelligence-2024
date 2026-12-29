@@ -1,0 +1,11 @@
+station,line_code,line,events,delay_minutes,avg_minutes_per_event,delay_rank
+Kipling Station,BD,Line 2 (BD),890,2222,2.5,1
+Bloor Station,YU,Line 1 (YU),1102,2209,2.0,2
+Eglinton Station,YU,Line 1 (YU),673,2144,3.19,3
+Kennedy Bd Station,BD,Line 2 (BD),952,2093,2.2,4
+Finch Station,YU,Line 1 (YU),892,2069,2.32,5
+Davisville Station,YU,Line 1 (YU),401,1926,4.8,6
+Dundas Station,YU,Line 1 (YU),827,1551,1.88,7
+Wilson Station,YU,Line 1 (YU),442,1525,3.45,8
+Warden Station,BD,Line 2 (BD),437,1519,3.48,9
+York Mills Station,YU,Line 1 (YU),314,1509,4.81,10

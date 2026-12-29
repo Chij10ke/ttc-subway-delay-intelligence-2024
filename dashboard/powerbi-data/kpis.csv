@@ -1,0 +1,7 @@
+metric,value
+Total delay events,26467
+Total delay minutes,74274
+Avg minutes per incident (all),2.81
+Avg minutes per non-zero incident,7.91
+Zero-minute log entries,17073
+Zero-minute share %,64.5

@@ -1,0 +1,11 @@
+code,cause,events,delay_minutes,share_of_minutes_pct,avg_minutes_per_event,total_rank,severity_rank
+PUTSM,Track Switch Failure - Track Related Problem,4,518,0.7,129.5,29,1
+MUPR1,Priority One - Train in Contact With Person,32,2439,3.3,76.22,8,2
+MUEC,Misc. Engineering & Construction Related Problems,2,131,0.2,65.5,64,3
+MUPLA,Fire/Smoke Plan A,2,116,0.2,58.0,67,4
+PUSZC,Signals Zone Countroller Failure,2,82,0.1,41.0,77,5
+TUDOE,Doors Open in Error,1,37,0.0,37.0,95,6
+SUBT,Bomb Threat,8,290,0.4,36.25,41,7
+MUPLB,Fire/Smoke Plan B - Source TTC,68,2431,3.3,35.75,9,8
+PUSIS,Signals Track Weather Related,7,219,0.3,31.29,48,9
+PUSSW,Track Switch Failure - Signal Related Problem,49,861,1.2,17.57,20,10

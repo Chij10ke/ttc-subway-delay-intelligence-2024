@@ -1,0 +1,11 @@
+code,cause,events,delay_minutes,share_of_minutes_pct,avg_minutes_per_event,total_rank,severity_rank
+SUDP,Disorderly Patron,3419,8576,11.5,2.51,1,95
+SUO,Passenger Other,2515,5863,7.9,2.33,2,99
+SUUT,Unauthorized at Track Level,724,5611,7.6,7.75,3,28
+PUOPO,OPTO (COMMS) Train Door Monitoring,1461,5070,6.8,3.47,4,76
+MUI,Injured or ill Customer (On Train) - Transported,452,4448,6.0,9.84,5,19
+MUIR,Injured or ill Customer (On Train) - Medical Aid Refused,808,4191,5.6,5.19,6,49
+MUPAA,Passenger Assistance Alarm Activated - No Trouble Found,1729,3623,4.9,2.1,7,101
+MUPR1,Priority One - Train in Contact With Person,32,2439,3.3,76.22,8,2
+MUPLB,Fire/Smoke Plan B - Source TTC,68,2431,3.3,35.75,9,8
+MUSAN,Unsanitary Vehicle,451,2016,2.7,4.47,10,61

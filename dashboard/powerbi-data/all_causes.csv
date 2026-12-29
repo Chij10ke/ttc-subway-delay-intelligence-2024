@@ -1,0 +1,126 @@
+code,cause,events,delay_minutes,share_of_minutes_pct,avg_minutes_per_event,total_rank,severity_rank
+SUDP,Disorderly Patron,3419,8576,11.5,2.51,1,95
+SUO,Passenger Other,2515,5863,7.9,2.33,2,99
+SUUT,Unauthorized at Track Level,724,5611,7.6,7.75,3,28
+PUOPO,OPTO (COMMS) Train Door Monitoring,1461,5070,6.8,3.47,4,76
+MUI,Injured or ill Customer (On Train) - Transported,452,4448,6.0,9.84,5,19
+MUIR,Injured or ill Customer (On Train) - Medical Aid Refused,808,4191,5.6,5.19,6,49
+MUPAA,Passenger Assistance Alarm Activated - No Trouble Found,1729,3623,4.9,2.1,7,101
+MUPR1,Priority One - Train in Contact With Person,32,2439,3.3,76.22,8,2
+MUPLB,Fire/Smoke Plan B - Source TTC,68,2431,3.3,35.75,9,8
+MUSAN,Unsanitary Vehicle,451,2016,2.7,4.47,10,61
+SUAP,Assault / Patron Involved,584,1598,2.2,2.74,11,93
+MUO,Miscellaneous Other,1235,1579,2.1,1.28,12,105
+TUO,Transportation Department - Other,364,1495,2.0,4.11,13,69
+PUTWZ,Work Zone Problems - Track,126,1248,1.7,9.9,14,18
+MUDD,Door Problems - Debris Related,232,1161,1.6,5.0,15,51
+EUDO,Door Problems - Faulty Equipment,213,1143,1.5,5.37,16,45
+MUATC,ATC Project,268,1107,1.5,4.13,17,66
+SUEAS,Emergency Alarm Station Activation,86,1038,1.4,12.07,18,13
+EUCD,Consequential Delay (2nd Delay Same Fault),57,997,1.3,17.49,19,11
+PUSSW,Track Switch Failure - Signal Related Problem,49,861,1.2,17.57,20,10
+SUG,Graffiti / Scratchiti,390,787,1.1,2.02,21,102
+EUVE,Work Vehicle,48,770,1.0,16.04,22,12
+PUTR,Rail Related Problem,85,756,1.0,8.89,23,22
+PUTO,T&S Other,105,743,1.0,7.08,24,29
+MUTO,Misc. Transportation Other - Employee Non-Chargeable,171,686,0.9,4.01,25,70
+TUMVS,Operator Violated Signal,199,670,0.9,3.37,26,78
+SUPOL,Held By Polce - Non-TTC Related,66,564,0.8,8.55,27,23
+PUSAC,Signals Axle Counter Block Failure,138,552,0.7,4.0,28,71
+PUTSM,Track Switch Failure - Track Related Problem,4,518,0.7,129.5,29,1
+EUNT,Equipment - No Trouble Found,114,515,0.7,4.52,30,59
+MUD,Door Problems - Passenger Related,118,494,0.7,4.19,31,65
+TUNOA,No Operator Immediately Available,142,448,0.6,3.15,32,81
+SUAE,Assault / Employee Involved,212,417,0.6,1.97,33,103
+TUNIP,Operator Not In Position,101,416,0.6,4.12,34,68
+MUWEA,Weather Reports / Related Delays,37,411,0.6,11.11,35,16
+PUSI,Signals or Related Components Failure,57,386,0.5,6.77,36,30
+TUCC,Transit Control Related Problems,75,384,0.5,5.12,37,50
+EUBK,Brakes,59,380,0.5,6.44,38,33
+TUS,Crew Unable to Maintain Schedule,55,353,0.5,6.42,39,35
+PUTDN,Debris At Track Level - Uncontrollable,29,340,0.5,11.72,40,14
+SUBT,Bomb Threat,8,290,0.4,36.25,41,7
+PUSTS,Signals - Train Stops,90,266,0.4,2.96,42,89
+EUO,RC&S Other,45,252,0.3,5.6,43,42
+MUSC,Miscellaneous Speed Control,563,252,0.3,0.45,43,109
+PUEO,PUEO,22,246,0.3,11.18,45,15
+PUSRA,Subway Radio System Fault,50,232,0.3,4.64,46,57
+TUSC,Operator Overspeeding,511,221,0.3,0.43,47,110
+PUSIS,Signals Track Weather Related,7,219,0.3,31.29,48,9
+EUME,RC&S Maintenance Error - (Human),32,200,0.3,6.25,49,36
+MUIS,Injured or ill Customer (In Station) - Transported,2681,199,0.3,0.07,50,114
+TUATC,ATC Operator Related,45,191,0.3,4.24,51,63
+EUYRD,Yard/Carhouse Related Problems,47,182,0.2,3.87,52,73
+TUSUP,Supervisory Error,41,177,0.2,4.32,53,62
+MUIRS,Injured or ill Customer (In Station) - Medical Aid Refused,1490,168,0.2,0.11,54,113
+PUSTC,Signals - Track Circuit Problems,68,161,0.2,2.37,55,98
+EUBO,Body,30,158,0.2,5.27,56,47
+EUPI,Propulsion System,28,153,0.2,5.46,57,44
+EUSC,Speed Control Equipment,283,152,0.2,0.54,58,108
+PUSO,S/E/C Department Other,41,151,0.2,3.68,59,74
+TUOS,Operator Overshot Platform,52,150,0.2,2.88,60,90
+EUAC,Air Conditioning,26,146,0.2,5.62,61,41
+PUSCR,Subway Car Radio Fault,28,136,0.2,4.86,62,56
+PUTIJ,Insulated Joint Related Problem,13,132,0.2,10.15,63,17
+MUEC,Misc. Engineering & Construction Related Problems,2,131,0.2,65.5,64,3
+PUTOE,T & S Operator Related Problems,42,129,0.2,3.07,65,84
+PUTD,Track Level Debris - Controllable,16,126,0.2,7.88,66,25
+MUPLA,Fire/Smoke Plan A,2,116,0.2,58.0,67,4
+SUROB,Robbery,80,115,0.2,1.44,68,104
+MUWR,Work Refusal,40,114,0.2,2.85,69,91
+EUVA,Warning Alarm Systems,23,106,0.1,4.61,70,58
+MUCL,Divisional Clerk Related,25,103,0.1,4.12,71,67
+SUSA,Sexual Assault,84,100,0.1,1.19,72,106
+PUSNT,Signal Problem - No Trouble,42,97,0.1,2.31,73,100
+PUSWZ,Work Zone Problems - Signals,16,91,0.1,5.69,74,40
+MUNOA,No Operator Immediately Available - Not E.S.A. Related,29,90,0.1,3.1,75,83
+MUFS,Fire/Smoke Plan B - Source External to TTC,9,85,0.1,9.44,76,20
+PUSZC,Signals Zone Countroller Failure,2,82,0.1,41.0,77,5
+PUCSS,Central Office Signalling System,12,81,0.1,6.75,78,31
+TUOPO,OPTO Operator Related,19,80,0.1,4.21,79,64
+MUTD,Training Department Related Delays,22,74,0.1,3.36,80,79
+EUTR,Trucks,12,70,0.1,5.83,81,39
+EUNEA,No Equipment Available,12,59,0.1,4.92,82,55
+PUMO,Station Other,154,58,0.1,0.38,83,111
+EUCO,Couplers,9,54,0.1,6.0,84,37
+MUIE,Injured Employee,158,49,0.1,0.31,85,112
+EUATC,ATC RC&S Equipment,15,48,0.1,3.2,86,80
+EUOE,Rail Cars & Shops Opr. Error,20,48,0.1,2.4,86,97
+EUTL,Trainline System,6,47,0.1,7.83,88,26
+EUTRD,TR Cab Doors,6,47,0.1,7.83,88,26
+EUCA,Compressed Air,9,45,0.1,5.0,90,52
+EUECD,ECD / Line Mechanic Related Prob.,7,45,0.1,6.43,90,34
+EUOPO,OPTO RC&S Non-Train Door Monitoring,15,41,0.1,2.73,92,94
+TUSET,Train Controls Improperly Shut Down,10,40,0.1,4.0,93,71
+PUTTC,Track Circuit Problems - Re: Defective Bolts/Bonding,6,39,0.1,6.5,94,32
+TUDOE,Doors Open in Error,1,37,0.0,37.0,95,6
+PUCSC,Signal Control Problem - Signals,14,35,0.0,2.5,96,96
+PUSCA,SCADA Related Problems,6,33,0.0,5.5,97,43
+SUSP,Suspicious Package,6,32,0.0,5.33,98,46
+TUKEY,Two Drum Switch Keys Activated,9,28,0.0,3.11,99,82
+PUTIS,Ice / Snow Related Problems,4,21,0.0,5.25,100,48
+PUTS,Structure Related Problem,4,20,0.0,5.0,101,52
+EUAL,Alternating Current,5,17,0.0,3.4,102,77
+PUATC,ATC Signals Other,6,17,0.0,2.83,102,92
+MUPF,MUPF,5,15,0.0,3.0,104,85
+MUPLC,Fire/Smoke Plan C,25,15,0.0,0.6,104,107
+PUMEL,Escalator/Elevator Incident,832,12,0.0,0.01,106,115
+EULT,Lighting System,3,11,0.0,3.67,107,75
+EULV,Low Voltage,3,9,0.0,3.0,108,85
+EUTM,Traction Motors,1,9,0.0,9.0,108,21
+PUEWZ,PUEWZ,2,9,0.0,4.5,108,60
+TUML,Mainline Storage,1,8,0.0,8.0,111,24
+MUESA,No Operator Immediately Available,1,6,0.0,6.0,112,37
+PUEME,PUEME,1,5,0.0,5.0,113,52
+EUHV,High Voltage,1,3,0.0,3.0,114,85
+PUTTP,Traction Power Rail Related,1,3,0.0,3.0,114,85
+MUGD,Miscellaneous General Delays,49,0,0.0,0.0,116,116
+MUNCA,MUNCA,804,0,0.0,0.0,116,116
+PUMST,Station Stairway Incident,354,0,0.0,0.0,116,116
+PUSIO,Smart IO Failure,1,0,0.0,0.0,116,116
+PUSTP,Traction Power or Related Components Failure,2,0,0.0,0.0,116,116
+PUTCD,T & S Contractor Problems,1,0,0.0,0.0,116,116
+PUTSC,Signal Control Problem - Track,3,0,0.0,0.0,116,116
+TUNCA,TUNCA,129,0,0.0,0.0,116,116
+TUST,Storm Trains,9,0,0.0,0.0,116,116
+XXXXX,XXXXX,1,0,0.0,0.0,116,116
