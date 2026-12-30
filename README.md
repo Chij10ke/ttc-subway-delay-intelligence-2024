@@ -50,9 +50,9 @@ The source is the City of Toronto Open Data [TTC Subway Delay Data](https://open
 
 ## Interactive dashboard
 
-The dashboard includes KPI cards, line and station rankings, monthly trends, hourly patterns, a weekday/hour heatmap, cause analysis and scope-specific findings.
+The dashboard includes KPI cards, line and station rankings, monthly trends, hourly patterns, a weekday/hour heatmap, cause analysis and scope-specific findings. The layout adapts to narrower screens, with horizontal scrolling inside wide charts, heatmaps and tables.
 
-Choose a line, month, weekday or one of the leading causes to explore the corresponding report. These are independent filters, not combined cross-filtering. The dashboard uses HTML and CSS and requires neither JavaScript nor a running database. Only aggregate results are included in the HTML.
+Choose a line, month, weekday or one of the leading causes to explore the corresponding report. These are independent filters, not combined cross-filtering. The dashboard uses HTML and CSS anchor-based reporting scopes, with a small optional JavaScript enhancement for menu closure and selected-filter emphasis. Filtering and all analytical results also work with JavaScript disabled; no running database or external library is required. Only aggregate results are included in the HTML.
 
 View the hosted dashboard using the link above, or open `dashboard/ttc-subway-delays-2024.html` in a browser after cloning the repository.
 

@@ -1,7 +1,8 @@
-"""Generate an offline, no-JavaScript executive dashboard from the TTC SQLite DB.
+"""Generate a self-contained executive dashboard from the TTC SQLite DB.
 
 Each scope is independently aggregated with SQL and checked for reconciliation.
 Navigation uses standard HTML links and CSS :target (one scope at a time).
+Optional JavaScript improves menu behaviour without affecting calculations or filters.
 The generated HTML contains only aggregate data, not individual incident records.
 
 Run: python src/make_dashboard.py
@@ -24,6 +25,7 @@ LINES = {
     "OTHER": ("Other / unclassified", "#8f9eae"),
 }
 SOURCE = "https://open.toronto.ca/dataset/ttc-subway-delay-data/"
+REPOSITORY = "https://github.com/Chij10ke/ttc-subway-delay-intelligence-2024"
 
 CSS = """
 :root{color-scheme:dark;--bg:#0d171d;--panel:#15242c;--panel2:#192d37;--edge:#30434d;--ink:#f3f7fa;--muted:#a9bbc7;--gold:#f1c044;--aqua:#4fc6b1;--red:#e36064;--blue:#6cb6de}
@@ -37,15 +39,17 @@ h1{font-size:clamp(1.65rem,3.4vw,2.45rem);letter-spacing:-.055em;line-height:1.1
 .subtitle,.muted,.micro{color:var(--muted)}.subtitle{margin:0;font-size:.84rem}.micro{font-size:.77rem}
 .header-right{text-align:right;white-space:nowrap;font-size:.8rem}.header-right b{display:block;color:#e2ebef;font-size:.98rem}.header-right a{color:var(--aqua)}
 .shell{padding-top:20px;padding-bottom:36px}
-.filters{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 17px;padding:12px;background:#14232b;border:1px solid var(--edge);border-radius:10px}
+.filters{position:sticky;top:10px;z-index:20;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 17px;padding:12px;background:#14232b;border:1px solid var(--edge);border-radius:10px}
 .filter-title{align-self:center;font-size:.78rem;font-weight:650;letter-spacing:.025em;color:var(--muted);margin-right:8px}
 .filter-link,summary{font-size:.84rem;font-weight:600;border:1px solid #3b505a;border-radius:6px;padding:7px 13px;background:#1c303a;text-decoration:none;cursor:pointer;display:inline-block;white-space:nowrap}
-.filter-link:hover,summary:hover,details[open]>summary{border-color:var(--aqua);color:var(--aqua)}
+.filter-link[aria-current="location"]{border-color:var(--aqua);color:var(--aqua);background:#1c3a40}
+.filter-link:focus-visible,summary:focus-visible,.footer a:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.filter-link:hover,summary:hover,details[open]>summary,summary.active-filter{border-color:var(--aqua);color:var(--aqua)}
 .filter-group{position:relative}.filter-group summary::marker{content:""}.filter-group summary::-webkit-details-marker{display:none}.filter-group summary:after{content:"  ▾";color:var(--muted)}
 .dropdown{width:max-content;min-width:185px;max-width:min(360px,85vw);max-height:320px;overflow:auto;position:absolute;z-index:8;top:calc(100% + 5px);left:0;padding:8px;background:#1e323e;border:1px solid var(--edge);border-radius:8px;box-shadow:0 15px 25px #0005}
-.dropdown a{display:block;text-decoration:none;color:#e4edf1;font-size:.84rem;padding:6px 9px;border-radius:4px;overflow-wrap:anywhere}.dropdown a:hover,.dropdown a:focus-visible{background:#38515d;color:white}
+.dropdown a{display:block;text-decoration:none;color:#e4edf1;font-size:.84rem;padding:6px 9px;border-radius:4px;overflow-wrap:anywhere}.dropdown a[aria-current="location"]{background:#29454d;color:var(--aqua);font-weight:650}.dropdown a:hover,.dropdown a:focus-visible{background:#38515d;color:white}
 .filter-note{align-self:center;color:var(--muted);font-size:.76rem;margin-left:auto}
-.scope{display:none;scroll-margin-top:12px}.scope:target,#scope-overview{display:block}.scope:target~#scope-overview{display:none}
+.scope{display:none;scroll-margin-top:86px}.scope:target,#scope-overview{display:block}.scope:target~#scope-overview{display:none}
 .scope-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:5px 0 15px}.scope-head h2{font-size:1.32rem}.scope-head .micro{margin:3px 0 0}
 .scope-chip{background:#213b3e;border:1px solid #3b6465;padding:5px 10px;border-radius:5px;color:#a2e0d3;white-space:nowrap;font-size:.77rem}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}
@@ -68,10 +72,68 @@ h1{font-size:clamp(1.65rem,3.4vw,2.45rem);letter-spacing:-.055em;line-height:1.1
 .insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.insight{background:#1b3039;border:1px solid #354b55;border-radius:8px;padding:13px}.insight .metric{font-size:1.35rem;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.insight h3{margin-top:4px}.insight p{color:var(--muted);margin:4px 0 0;font-size:.78rem}
 .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{text-align:left;padding:9px 9px;border-bottom:1px solid var(--edge)}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th{font-size:.69rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}td small{display:block;color:var(--muted);font-size:.73rem}
 .rank-table{margin-top:12px}.rank-table summary{background:#1d303a;width:100%;font-weight:600;padding:9px 12px}.rank-table summary:hover{color:var(--aqua)}.rank-table .table-wrap{padding-top:6px}
-.footer{margin-top:22px;border-top:1px solid var(--edge);padding-top:13px;color:var(--muted);font-size:.76rem}.footer a{color:var(--aqua)}
-@media(max-width:950px){.span-8,.span-4{grid-column:span 12}.span-6{grid-column:span 6}.head,.shell{padding-left:20px;padding-right:20px}.filter-note{margin-left:0;width:100%}.zero{max-width:410px}.insights{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.head{align-items:flex-start;flex-direction:column;gap:10px}.header-right{text-align:left}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.span-6{grid-column:span 12}.shell,.head{padding-left:12px;padding-right:12px}.scope-head{align-items:flex-start;flex-direction:column}.panel,.kpi{padding:13px}.insights{grid-template-columns:1fr}.filter-group .dropdown{max-width:calc(100vw - 32px);left:auto;right:0}.filter-link,summary{padding:6px 9px}.brandmark{display:none}}
+.footer{margin-top:22px;border-top:1px solid var(--edge);padding-top:13px;color:var(--muted);font-size:.76rem}.footer a{color:var(--aqua)}.footer p{margin:0}.footer-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid var(--edge)}.footer-meta strong{color:var(--ink)}.footer-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.scroll-hint{display:none}
+@media(max-width:950px){.span-8,.span-4{grid-column:span 12}.span-6{grid-column:span 6}.head,.shell{padding-left:20px;padding-right:20px}.filter-note{margin-left:0;width:100%}.scope{scroll-margin-top:146px}.zero{max-width:410px}.insights{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+.head{align-items:flex-start;flex-direction:column;gap:10px}.header-right{text-align:left;white-space:normal}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.span-6{grid-column:span 12}.shell,.head{padding-left:12px;padding-right:12px}.scope-head{align-items:flex-start;flex-direction:column}.panel,.kpi{padding:13px}.insights{grid-template-columns:1fr}.brandmark{display:none}
+.filters{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+.filter-title,.filter-link,.filter-note{grid-column:1/-1}.filter-title{margin:0}.filter-note{width:auto}.filter-link{text-align:center}
+.filter-group{min-width:0}.filter-group[open]{grid-column:1/-1}.filter-group summary{display:block;text-align:center;white-space:normal}
+.filter-group .dropdown{position:static;width:100%;min-width:0;max-width:none;max-height:280px;margin-top:6px;box-shadow:none}
+.filter-link,summary{padding:10px 9px}.dropdown a{padding:10px 9px}.scope{scroll-margin-top:12px}
+.chart-scroll,.heat-scroll,.table-wrap{max-width:100%;overscroll-behavior-x:contain}
+.trend-svg{min-width:540px}.hourly{min-width:410px}.table-wrap table{min-width:580px}.heat-legend{flex-wrap:wrap}
+.heat-legend span{flex-basis:100%;margin-left:0!important}.scroll-hint{display:block;color:var(--muted);font-size:.72rem;margin:7px 0 0}
+.line-item{grid-template-columns:9px minmax(0,1fr) auto auto;gap:6px}.line-item span{overflow-wrap:anywhere}.footer-meta{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:360px){.zero{grid-template-columns:1fr}.ring{margin:0 auto}.bar-row{grid-template-columns:minmax(80px,1fr) minmax(36px,.8fr) auto;gap:6px}.kpi strong{font-size:1.5rem}}
 @media print{body{background:white;color:#111}.filters{display:none}.panel,.kpi,.insight{break-inside:avoid}.shell{padding:0}.scope{display:none}.scope:target,#scope-overview{display:block}.scope:target~#scope-overview{display:none}}
+"""
+
+
+NAVIGATION_JS = """
+(() => {
+  const nav = document.getElementById("filters");
+  if (!nav) return;
+  const menus = [...nav.querySelectorAll("details.filter-group")];
+  const links = [...nav.querySelectorAll('a[href^="#scope-"]')];
+  const closeMenus = (except = null) => {
+    menus.forEach(menu => { if (menu !== except) menu.open = false; });
+  };
+  const updateCurrent = () => {
+    const current = links.some(link => link.hash === location.hash)
+      ? location.hash : "#scope-overview";
+    links.forEach(link => {
+      if (link.hash === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    menus.forEach(menu => {
+      const summary = menu.querySelector("summary");
+      const active = menu.querySelector('a[aria-current="location"]');
+      if (active) summary.classList.add("active-filter");
+      else summary.classList.remove("active-filter");
+    });
+  };
+  menus.forEach(menu => {
+    menu.addEventListener("toggle", () => { if (menu.open) closeMenus(menu); });
+  });
+  nav.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#scope-"]');
+    if (link) closeMenus();
+  });
+  document.addEventListener("click", event => {
+    if (!nav.contains(event.target)) closeMenus();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      const openMenu = menus.find(menu => menu.open && menu.contains(document.activeElement));
+      closeMenus();
+      if (openMenu) openMenu.querySelector("summary").focus();
+    }
+  });
+  window.addEventListener("hashchange", updateCurrent);
+  updateCurrent();
+})();
 """
 
 
@@ -176,7 +238,7 @@ def trend(months):
     peak = values.index(max(values))+1
     return f'''<div class="chart-scroll"><svg class="trend-svg" viewBox="0 0 760 236" role="img" aria-label="Monthly delay minutes; peak {month_abbr[peak]} {f(max(values))} minutes">
        {"".join(grid)}<path d="{area}" fill="#f1c044" opacity=".10"/><polyline points="{line}" fill="none" stroke="#f1c044" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>{"".join(circles)}{"".join(labels)}
-       </svg></div><div class="chart-note"><span>Peak month <strong>{month_abbr[peak]} · {f(max(values))} min</strong></span><span>Monthly recorded totals</span></div>'''
+       </svg></div><p class="scroll-hint">Scroll horizontally to view the full chart.</p><div class="chart-note"><span>Peak month <strong>{month_abbr[peak]} · {f(max(values))} min</strong></span><span>Monthly recorded totals</span></div>'''
 
 
 def bar_list(rows, kind):
@@ -215,7 +277,7 @@ def heatmap(heat):
             out.append(f'<span class="heat-cell" tabindex="0" title="{e(title)}" aria-label="{e(title)}" style="background:{bg};color:{fg}">{compact(v)}</span>')
     legend=''.join(f'<i style="background:{color(high*t)[0]}"></i>' for t in (0,.25,.5,.75,1))
     peak=max(values,key=values.get) if values else (DAYS[0],0)
-    return f'<div class="heat-scroll"><div class="heatmap" aria-label="Recorded delay minutes by weekday and hour">{"".join(out)}</div></div><div class="heat-legend">0 {legend} {f(high)} min <span style="margin-left:auto">Peak: {peak[0].title()} {peak[1]:02d}:00 · {f(values.get(peak,0))} min</span></div>'
+    return f'<div class="heat-scroll"><div class="heatmap" aria-label="Recorded delay minutes by weekday and hour">{"".join(out)}</div></div><p class="scroll-hint">Scroll horizontally to explore all hours.</p><div class="heat-legend">0 {legend} {f(high)} min <span style="margin-left:auto">Peak: {peak[0].title()} {peak[1]:02d}:00 · {f(values.get(peak,0))} min</span></div>'
 
 
 def hourly(hours):
@@ -227,7 +289,10 @@ def hourly(hours):
         h=v/high*100
         title=f'{hour:02d}:00 · {f(v)} delay minutes'
         out.append(f'<div class="hour-slot" tabindex="0" title="{e(title)}" aria-label="{e(title)}"><div class="hour-track"><div class="hour-fill{" peak" if v==high else ""}" style="height:{h:.2f}%"></div></div>{hour:02d}</div>')
-    return f'<div class="chart-scroll"><div class="hourly">{"".join(out)}</div></div>'
+    peak = max(range(24), key=lambda h: by.get(h, 0))
+    return (f'<div class="chart-scroll"><div class="hourly">{"".join(out)}</div></div>'
+            f'<p class="scroll-hint">Scroll horizontally to view all hours.</p>'
+            f'<div class="chart-note"><span>Peak hour <strong>{peak:02d}:00 · {f(by.get(peak, 0))} min</strong></span><span>Recorded delay minutes</span></div>')
 
 
 def cause_table(rows,total):
@@ -235,7 +300,7 @@ def cause_table(rows,total):
     for r in rows[:10]:
         pct=100*r["delay_minutes"]/total if total else 0
         out.append(f'<tr><td>{e(r["cause"])}<small>{e(r["code"])}</small></td><td class="num">{f(r["events"])}</td><td class="num">{f(r["delay_minutes"])}</td><td class="num">{pct:.1f}%</td><td class="num">{m(r["average"])}</td></tr>')
-    return '<div class="table-wrap"><table><thead><tr><th>Reported cause</th><th class="num">Events</th><th class="num">Delay min</th><th class="num">Share</th><th class="num">Avg min/event</th></tr></thead><tbody>' + ''.join(out) + '</tbody></table></div>'
+    return '<p class="scroll-hint">Scroll horizontally to view all columns.</p><div class="table-wrap"><table><thead><tr><th>Reported cause</th><th class="num">Events</th><th class="num">Delay min</th><th class="num">Share</th><th class="num">Avg min/event</th></tr></thead><tbody>' + ''.join(out) + '</tbody></table></div>'
 
 
 def insights(k,lines,hours,causes):
@@ -290,7 +355,7 @@ def render_scope(scope_id, label, report, overall):
 
 
 def menu(title,links):
-    return f'<details class="filter-group"><summary>{e(title)}</summary><div class="dropdown">'+''.join(f'<a href="#{e(sid)}">{e(label)}</a>' for sid,label in links)+'</div></details>'
+    return f'<details class="filter-group" name="reporting-scope"><summary>{e(title)}</summary><div class="dropdown">'+''.join(f'<a href="#{e(sid)}">{e(label)}</a>' for sid,label in links)+'</div></details>'
 
 
 def main():
@@ -341,17 +406,17 @@ def main():
     page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>TTC · Subway delay intelligence | 2024</title><style>{CSS}</style></head>
     <body><header><div class="head"><div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i></div><div><h1>Subway delay intelligence</h1><p class="subtitle">Toronto Transit Commission · Service reliability analysis</p></div></div><div class="header-right"><b>2024 reporting year</b><a href="{SOURCE}">City of Toronto Open Data ↗</a></div></div></header>
-    <main class="shell"><nav id="filters" class="filters" aria-label="Choose reporting scope"><span class="filter-title">EXPLORE</span>{nav}<span class="filter-note">Choose one scope at a time · offline</span></nav>
+    <main class="shell"><nav id="filters" class="filters" aria-label="Choose reporting scope"><span class="filter-title">EXPLORE</span>{nav}<span class="filter-note">Select one filter at a time</span></nav>
     <div class="views">{"".join(views)}</div>
-    <footer class="footer"><strong>Methodology:</strong> SQL aggregates from the official 2024 TTC delay records. Other includes missing or ambiguous source line labels. Station names retain source abbreviations. Zero-minute logs contribute to event counts and overall averages. No ridership denominator is available; delay minutes are not passenger-level wait times. No cross-year cause comparisons. Independent analysis; not an official TTC publication. <a href="#filters">Back to filters (resets scope)</a>.</footer>
-    </main></body></html>'''
+    <footer class="footer"><p><strong>Methodology:</strong> SQL aggregates from the official 2024 TTC delay records. Other includes missing or ambiguous source line labels. Station names retain source abbreviations. Zero-minute logs contribute to event counts and overall averages. No ridership denominator is available; delay minutes are not passenger-level wait times. No cross-year cause comparisons. Independent analysis; not an official TTC publication.</p><div class="footer-meta"><span>Analysis by <strong>Emmanuel Chijioke</strong></span><div class="footer-links"><a href="{REPOSITORY}">View source on GitHub ↗</a><a href="{SOURCE}">Data source ↗</a><a href="#filters">Back to filters (resets scope)</a></div></div></footer>
+    </main><script>{NAVIGATION_JS}</script></body></html>'''
     DEST.parent.mkdir(parents=True,exist_ok=True)
     DEST.write_text(page,encoding="utf-8")
     PAGES_DEST.parent.mkdir(parents=True,exist_ok=True)
     PAGES_DEST.write_text(page,encoding="utf-8")
     print(f"Built {len(views)} individually validated views: {DEST}")
     print(f"Annual totals: {f(overall[0]['events'])} events | {f(overall[0]['minutes'])} delay minutes")
-    print("No JavaScript; line, month, weekday and leading-cause scopes work offline.")
+    print("Line, month, weekday and leading-cause scopes work offline; JavaScript enhances menu navigation only.")
 
 
 if __name__ == "__main__":
